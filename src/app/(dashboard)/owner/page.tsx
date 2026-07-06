@@ -2,22 +2,28 @@ import React from 'react'
 import { createClient } from '../../../utils/supabase/server'
 import { createListing } from './actions'
 import { logout } from '../../auth-actions'
+import AddListingForm from '@/components/AddListingForm';
 
 // Separate data fetching function to keep the component signature pure
 async function getOwnerListings() {
-  const supabase = await createClient()
+
   
-  // Get current session data
-  const { data: { user } } = await supabase.auth.getUser()
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  
+  console.log("Current User ID:", user?.id); // Check if this is defined
 
-  // Fetch only this owner's listings from the database
-  const { data: listings } = await supabase
-    .from('listings')
-    .select('*')
-    .eq('owner_id', user?.id || '')
-    .order('created_at', { ascending: false })
+  const { data, error } = await supabase
+ .from('listings')
+  .select('*')
+  .eq('owner_id', user?.id || '')
+  .order('created_at', { ascending: false });
 
-  return listings || []
+  console.log("Fetch Error:", error); // Check for errors
+  console.log("Fetched Data:", data); // Check if data is actually coming back
+  console.log("Listings found for user:", user?.id, data);
+
+  return data || [];
 }
 
 
@@ -26,7 +32,7 @@ export default async function OwnerDashboard() {
   const listings = await getOwnerListings()
 
   return (
-    <div className="min-h-screen bg-zinc-50 p-6 md:p-10">
+  <div className="min-h-screen bg-zinc-50 p-6 md:p-10">
       <div className="mx-auto max-w-6xl space-y-10">
         
         {/* Header Block */}
@@ -38,12 +44,10 @@ export default async function OwnerDashboard() {
         </div>
 
 <div>
-      <h1>Dashboard</h1>
-      <form action={logout}>
-        <button type="submit" className="text-red-500">Log Out</button>
-      </form>
+     
+    
     </div>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-3">
+       <div className="grid grid-cols-1 gap-10 lg:grid-cols-3">
           
           {/* Left Columns: Current Properties List */}
           <div className="lg:col-span-2 space-y-4">
@@ -92,71 +96,9 @@ export default async function OwnerDashboard() {
           <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm h-fit">
             <h2 className="text-xl font-semibold text-zinc-800 mb-4">List a New Property</h2>
             
-            <form action={createListing} className="space-y-4">
-              <div>
-                <label className="text-xs font-medium uppercase tracking-wider text-zinc-500">Property Title</label>
-                <input name="title" type="text" required className="mt-1 block w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" placeholder="e.g., 500sqm Commercial Lot near Highway" />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="text-xs font-medium uppercase tracking-wider text-zinc-500">Price (PHP)</label>
-                  <input name="price" type="number" required className="mt-1 block w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" placeholder="2500000" />
-                </div>
-                <div>
-                  <label className="text-xs font-medium uppercase tracking-wider text-zinc-500">Location</label>
-                  <input name="location" type="text" required className="mt-1 block w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" placeholder="e.g., San Jose, Puerto Princesa" />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="text-xs font-medium uppercase tracking-wider text-zinc-500">Property Type</label>
-                  <select name="property_type" className="mt-1 block w-full rounded-md border border-zinc-300 px-3 py-2 text-sm bg-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500">
-                    <option value="lot">Lot Only</option>
-                    <option value="house_and_lot">House & Lot</option>
-                    <option value="commercial">Commercial Space</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="text-xs font-medium uppercase tracking-wider text-zinc-500">Transaction Type</label>
-                  <select name="status" className="mt-1 block w-full rounded-md border border-zinc-300 px-3 py-2 text-sm bg-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500">
-                    <option value="sell">For Sale</option>
-                    <option value="lease">For Lease</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="text-xs font-medium uppercase tracking-wider text-zinc-500">Description</label>
-                <textarea name="description" rows={3} className="mt-1 block w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" placeholder="Describe accessibility, landmarks nearby..."></textarea>
-              </div>
-
-              <div className="border-t border-zinc-200 pt-4">
-                <label className="text-sm font-semibold text-zinc-800">Select Marketing Package</label>
-                <div className="mt-2 space-y-2">
-                  <label className="flex items-start gap-3 rounded-lg border border-zinc-200 p-3 hover:bg-zinc-50 cursor-pointer">
-                    <input type="radio" name="tier" value="free" defaultChecked className="mt-1 text-emerald-600 focus:ring-emerald-500" />
-                    <div>
-                      <p className="text-sm font-medium text-zinc-900">Standard (Free)</p>
-                      <p className="text-xs text-zinc-500">Lists your property safely on our public catalog.</p>
-                    </div>
-                  </label>
-                  
-                  <label className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50/50 p-3 hover:bg-amber-50 cursor-pointer">
-                    <input type="radio" name="tier" value="subscription" className="mt-1 text-amber-600 focus:ring-amber-500" />
-                    <div>
-                      <p className="text-sm font-semibold text-zinc-900 text-amber-900">★ Premium Marketing</p>
-                      <p className="text-xs text-amber-700">Unlocks professional marketing workflows handled directly by Lavishnest agents.</p>
-                    </div>
-                  </label>
-                </div>
-              </div>
-
-              <button type="submit" className="w-full rounded-lg bg-zinc-900 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800 shadow transition-colors">
-                Submit Property for Review
-              </button>
-            </form>
+         <div className="h-fit">
+  <AddListingForm />
+</div>
           </div>
 
         </div>

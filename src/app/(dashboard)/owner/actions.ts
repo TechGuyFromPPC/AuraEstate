@@ -2,41 +2,27 @@
 
 import { createClient } from '../../../utils/supabase/server'
 import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
 
-export async function createListing(formData: FormData) {
-  const supabase = await createClient()
+export async function createListing(prevState: any, formData: FormData) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
 
-  // Get the current logged-in user
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) throw new Error('Not authenticated')
+  if (!user) return { success: false };
 
-  const title = formData.get('title') as string
-  const description = formData.get('description') as string
-  const price = parseFloat(formData.get('price') as string)
-  const location = formData.get('location') as string
-  const property_type = formData.get('property_type') as string
-  const status = formData.get('status') as string
-  const tier = formData.get('tier') as string
-
-  // Insert listing metadata into database
   const { error } = await supabase.from('listings').insert({
-    owner_id: user.id,
-    title,
-    description,
-    price,
-    location,
-    property_type,
-    status,
-    tier,
-    approval_status: 'pending', // Requires admin approval
-  })
+    title: formData.get('title'),
+    price: formData.get('price'),
+    location: formData.get('location'),
+    property_type: formData.get('property_type'),
+    status: formData.get('status'),
+    owner_id: user.id, // Ensure this matches exactly what is in your DB
+  });
 
   if (error) {
-    return redirect(`/owner?error=${encodeURIComponent(error.message)}`)
+    console.error("Database Insert Error:", error); // Check your terminal for this!
+    return { success: false };
   }
 
-  // Refresh data on dashboard and redirect back
-  revalidatePath('/owner')
-  return redirect('/owner')
+  revalidatePath('/owner');
+  return { success: true };
 }
