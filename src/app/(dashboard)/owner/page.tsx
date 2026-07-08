@@ -78,13 +78,11 @@ export default async function OwnerDashboard() {
 
                     <div className="text-left sm:text-right w-full sm:w-auto border-t sm:border-0 pt-3 sm:pt-0">
                       <p className="text-xl font-bold text-emerald-600">₱{Number(item.price).toLocaleString()}</p>
-                      <span className={`mt-1 inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium border ${
-                        item.approval_status === 'approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
-                        item.approval_status === 'rejected' ? 'bg-red-50 text-red-700 border-red-200' :
-                        'bg-amber-50 text-amber-700 border-amber-200'
-                      }`}>
-                        {item.approval_status === 'pending' ? 'Pending Verification' : item.approval_status}
-                      </span>
+                     <span className={`px-2 py-1 rounded text-xs ${
+  item.approval_status === 'approved' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+}`}>
+  {item.approval_status.toUpperCase()}
+</span>
                     </div>
                   </div>
                 ))}

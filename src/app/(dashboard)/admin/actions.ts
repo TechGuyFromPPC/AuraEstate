@@ -1,32 +1,24 @@
 'use server'
 
-import { createClient } from '../../../utils/supabase/server'
+import { createClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
 
-export async function updateListingStatus(listingId: string, status: 'approved' | 'rejected') {
+export async function updateListingStatus(formData: FormData) {
+  const id = formData.get('id') as string
+  const status = formData.get('status') as string
+
   const supabase = await createClient()
 
-  // Verify the current user is an admin before allowing the update
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) throw new Error('Not authenticated')
-
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('role')
-    .eq('id', user.id)
-    .single()
-
-  if (profile?.role !== 'admin') {
-    throw new Error('Unauthorized: Admin access required')
-  }
-
-  // Update the listing status
   const { error } = await supabase
     .from('listings')
-    .update({ approval_status: status })
-    .eq('id', listingId)
+    .update({ approval_status: status }) // This updates to 'approved' or 'rejected'
+    .eq('id', id)
 
-  if (error) throw new Error(error.message)
+  if (error) {
+    console.error("Error updating status:", error)
+    return
+  }
 
+  // This forces the dashboard to refresh and show the new status color
   revalidatePath('/admin')
 }

@@ -2,75 +2,46 @@ import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { createClient } from '@/utils/supabase/server'
+import MobileMenu from './MobileMenu' // Import the new component
 
 export default async function Navbar() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
   return (
-    <>
-      <div 
-        className="fixed inset-0 -z-50 pointer-events-none" 
-        style={{
-          backgroundColor: '#f8fafc',
-          backgroundImage: 'radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.15) 0%, transparent 60%), radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.12) 0%, transparent 50%)',
-          backgroundAttachment: 'fixed'
-        }}
-      />
+    <nav className="fixed top-0 left-0 right-0 h-16 bg-slate-900 text-white z-50 border-b border-slate-800 backdrop-blur-md bg-opacity-95 shadow-sm">
+      <div className="mx-auto max-w-6xl h-full px-6 flex items-center justify-between">
+        
+        {/* Logo */}
+        <Link href="/properties" className="flex items-center gap-3">
+          <div className="relative w-9 h-9 overflow-hidden rounded bg-white p-0.5">
+            <Image src="/logo.jpg" alt="Logo" width={36} height={36} className="object-contain" priority />
+          </div>
+          <span className="font-black text-sm uppercase tracking-widest">Lavishnest <span className="text-sky-400">Realty</span></span>
+        </Link>
 
-      <nav className="fixed top-0 left-0 right-0 h-16 bg-slate-900 text-white z-50 border-b border-slate-800 backdrop-blur-md bg-opacity-95 shadow-sm">
-        <div className="mx-auto max-w-6xl h-full px-6 flex items-center justify-between">
+        {/* Desktop Menu */}
+        <div className="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-widest text-slate-300">
+          <Link href="/properties" className="hover:text-sky-400">Marketplace</Link>
+          <Link href="/about" className="hover:text-sky-400">About Us</Link>
+          <Link href="/owner" className="hover:text-sky-400">List Property</Link>
+          <Link href="/agent" className="hover:text-sky-400">Agent Portal</Link>
+        </div>
+
+        {/* Mobile Toggle & Auth Links */}
+        <div className="flex items-center gap-5">
+          <Link href={user ? "/profile" : "/login"} className="hidden sm:flex text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white items-center gap-1.5">
+            {user ? "Profile" : "Login"}
+          </Link>
           
-          <Link href="/properties" className="flex items-center gap-3 group">
-            <div className="relative w-9 h-9 overflow-hidden rounded bg-white p-0.5 flex items-center justify-center transition-transform group-hover:scale-105">
-              <Image 
-                src="/logo.jpg" 
-                alt="Lavishnest Realty Logo"
-                width={36}
-                height={36}
-                className="object-contain"
-                priority
-              />
-            </div>
-            <span className="font-black text-sm uppercase tracking-widest text-white">
-              Lavishnest <span className="text-sky-400 font-light group-hover:text-sky-300 transition-colors">Realty</span>
-            </span>
+          <Link href="/owner" className="hidden sm:inline-block bg-sky-500 text-white px-4 py-2 rounded text-xs font-bold uppercase">
+            List Property
           </Link>
 
-          <div className="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-widest text-slate-300">
-            <Link href="/properties" className="hover:text-sky-400 transition-colors">Marketplace</Link>
-            <Link href="/about" className="hover:text-sky-400 transition-colors">About Us</Link>
-            <Link href="/owner" className="hover:text-sky-400 transition-colors">List Property</Link>
-            <Link href="/agent" className="hover:text-sky-400 transition-colors">Agent Portal</Link>
-          </div>
-
-          <div className="flex items-center gap-5">
-            {/* Conditional Auth Link */}
-            <Link 
-              href={user ? "/profile" : "/login"} 
-              className="text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white flex items-center gap-1.5 transition-colors"
-            >
-              <svg 
-                className="w-4 h-4 text-sky-400" 
-                fill="none" 
-                stroke="currentColor" 
-                strokeWidth="2" 
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-              </svg>
-              {user ? "Check Profile" : "Login"}
-            </Link>
-
-            <Link 
-              href="/owner" 
-              className="hidden sm:inline-block bg-gradient-to-r from-sky-500 to-cyan-500 text-white px-4 py-2 rounded text-xs font-bold uppercase tracking-wider hover:from-sky-400 hover:to-cyan-400 shadow-md shadow-sky-900/20 transition-all duration-200"
-            >
-              List Property
-            </Link>
-          </div>
+          {/* This is the new component */}
+          <MobileMenu user={user} />
         </div>
-      </nav>
-    </>
+      </div>
+    </nav>
   )
 }

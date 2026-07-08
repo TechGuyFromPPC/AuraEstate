@@ -2,6 +2,7 @@ import React from 'react'
 import Image from 'next/image'
 import { createClient } from '../../../utils/supabase/server'
 import SearchFilters from './search-filters'
+import Link from 'next/link';
 
 interface PageProps {
   searchParams: Promise<{
@@ -45,7 +46,10 @@ export default async function PublicCatalog({ searchParams }: PageProps) {
   const resolvedParams = await searchParams
   const listings = await getFilteredCatalog(resolvedParams)
 
+  
+
   return (
+    
     <div className="min-h-screen">
       
       {/* Premium Hero Wrapper with Luxury Unsplash Real Estate Background */}
@@ -96,26 +100,47 @@ export default async function PublicCatalog({ searchParams }: PageProps) {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {listings.map((property) => (
-              <div key={property.id} className="group relative flex flex-col rounded-xl border border-zinc-100 bg-white overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
-                
-                {/* Fallback Image Holder placeholder */}
-                <div className="aspect-[16/10] w-full bg-zinc-100 flex items-center justify-center relative overflow-hidden">
-                  <div className="text-zinc-400 font-medium text-xs tracking-wider group-hover:scale-105 transition-transform duration-300">
-                    📸 Gallery Preview
-                  </div>
-                  
-                  {property.tier === 'subscription' && (
-                    <span className="absolute top-3 left-3 bg-zinc-900/90 backdrop-blur-md text-[10px] font-bold text-amber-400 uppercase tracking-widest px-2.5 py-1 rounded shadow">
-                      ★ Premium Featured
-                    </span>
-                  )}
-                  
-                  <span className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-md text-[10px] font-bold text-zinc-800 uppercase px-2 py-0.5 rounded shadow">
-                    {property.status === 'sell' ? 'For Sale' : 'Lease'}
-                  </span>
-                </div>
+           
+           
+           {/* START: The map function starts here */}
+{listings.map((property) => (
+  <Link key={property.id} href={`/properties/${property.id}`} className="block">
+    <div className="group relative flex flex-col rounded-xl border border-zinc-100 bg-white overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
 
+                {/* Updated Image Rendering Logic */}
+
+{/* Updated Image Rendering Logic */}
+<div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-100">
+  {(() => {
+    // 1. Try to get the image from image_url (string) OR the first item in the images array
+    const imageUrl = property.image_url || (property.images && property.images[0]);
+    
+    // 2. If we found a URL, display it. Otherwise, show the preview.
+    return imageUrl ? (
+      <Image 
+        src={imageUrl} 
+        alt={property.title} 
+        fill 
+        className="object-cover group-hover:scale-105 transition-transform duration-500" 
+      />
+    ) : (
+      <div className="flex h-full items-center justify-center text-zinc-400 text-xs">
+        📸 Gallery Preview
+      </div>
+    );
+  })()}
+
+  {/* Badges remain unchanged */}
+  {property.tier === 'subscription' && (
+    <span className="absolute top-3 left-3 z-10 bg-zinc-900/90 backdrop-blur-md text-[10px] font-bold text-amber-400 uppercase px-2.5 py-1 rounded shadow">
+      ★ Premium Featured
+    </span>
+  )}
+  
+  <span className="absolute bottom-3 right-3 z-10 bg-white/90 backdrop-blur-md text-[10px] font-bold text-zinc-800 uppercase px-2 py-0.5 rounded shadow">
+    {property.status === 'sell' ? 'For Sale' : 'Lease'}
+  </span>
+</div>
                 {/* Content Block */}
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-1">
@@ -141,8 +166,10 @@ export default async function PublicCatalog({ searchParams }: PageProps) {
                   </div>
                 </div>
 
-              </div>
-            ))}
+            </div>
+  </Link>
+))}
+            
           </div>
         )}
       </div>
