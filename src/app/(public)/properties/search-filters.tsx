@@ -42,10 +42,20 @@ export default function SearchFilters() {
             className="w-full rounded-lg border border-zinc-200 px-4 py-3 text-sm bg-zinc-50 focus:bg-white focus:border-zinc-900 focus:outline-none transition-all"
           >
             <option value="">Any Type</option>
-            <option value="lot">Raw Land / Lot</option>
-            <option value="beach">Beachfront Property</option>
-            <option value="house_and_lot">House & Lot</option>
-            <option value="commercial">Commercial Space</option>
+  <optgroup label="Residential">
+    <option value="house_and_lot">House & Lot</option>
+    <option value="condominium">Condominiums</option>
+  </optgroup>
+  <optgroup label="Land & Development">
+    <option value="raw_land">Raw Land / Lot</option>
+    <option value="beachfront">Beachfront Property</option>
+    <option value="preselling">Pre-Selling / Development</option>
+    <option value="for_assume">For Assume</option>
+  </optgroup>
+  <optgroup label="Commercial & Services">
+    <option value="commercial">Commercial Space</option>
+    <option value="construction">Construction</option>
+  </optgroup>
           </select>
         </div>
 

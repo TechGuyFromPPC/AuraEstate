@@ -7,7 +7,6 @@ export default function MobileMenu({ user }: { user: any }) {
 
   return (
     <div className="md:hidden">
-      {/* Hamburger Toggle Button */}
       <button 
         onClick={() => setIsOpen(!isOpen)} 
         className="text-white p-2 focus:outline-none"
@@ -20,17 +19,37 @@ export default function MobileMenu({ user }: { user: any }) {
         )}
       </button>
 
-      {/* Mobile Menu Dropdown */}
       {isOpen && (
         <div className="absolute top-16 left-0 w-full bg-slate-900 border-b border-slate-800 p-6 flex flex-col gap-6 text-xs font-bold uppercase tracking-widest text-slate-300 shadow-xl z-50">
-          <Link href="/properties" onClick={() => setIsOpen(false)}>Marketplace</Link>
-          <Link href="/about" onClick={() => setIsOpen(false)}>About Us</Link>
-          <Link href="/owner" onClick={() => setIsOpen(false)}>List Property</Link>
-          <Link href="/agent" onClick={() => setIsOpen(false)}>Agent Portal</Link>
-          <hr className="border-slate-800" />
-          <Link href={user ? "/profile" : "/login"} className="text-sky-400" onClick={() => setIsOpen(false)}>
-            {user ? "Check Profile" : "Login"}
+          
+          {/* Highlighted Action Button */}
+          <Link 
+            href="/owner/new" 
+            onClick={() => setIsOpen(false)}
+            className="bg-emerald-600 text-white text-center py-3 rounded-lg hover:bg-emerald-700 transition-colors"
+          >
+            + List Property
           </Link>
+
+          {/* Nav Links */}
+          <Link href="/properties" onClick={() => setIsOpen(false)} className="hover:text-white">Marketplace</Link>
+
+            <Link href="/about" onClick={() => setIsOpen(false)} className="hover:text-white">About Us</Link>
+          <Link href="/agent" onClick={() => setIsOpen(false)} className="hover:text-white">Agent Portal</Link>
+          
+   <Link 
+  href="/services" 
+  onClick={() => setIsOpen(false)} 
+  className="text-amber-500 hover:text-amber-600"
+>
+  Other Services
+</Link>
+        
+          <div className="border-t border-slate-800 pt-6">
+            <Link href={user ? "/profile" : "/login"} className="text-sky-400" onClick={() => setIsOpen(false)}>
+              {user ? "Check Profile" : "Login"}
+            </Link>
+          </div>
         </div>
       )}
     </div>

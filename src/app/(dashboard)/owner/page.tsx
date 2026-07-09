@@ -3,6 +3,7 @@ import { createClient } from '../../../utils/supabase/server'
 import { createListing } from './actions'
 import { logout } from '../../auth-actions'
 import AddListingForm from '@/components/AddListingForm';
+import Link from 'next/link';
 
 // Separate data fetching function to keep the component signature pure
 async function getOwnerListings() {
@@ -60,44 +61,42 @@ export default async function OwnerDashboard() {
             ) : (
               <div className="grid grid-cols-1 gap-4">
                 {listings.map((item) => (
-                  <div key={item.id} className="flex flex-col sm:flex-row justify-between items-start sm:items-center rounded-lg border border-zinc-200 bg-white p-5 shadow-sm gap-4">
-                    <div>
-                      <h3 className="font-bold text-zinc-900 text-lg">{item.title}</h3>
-                      <p className="text-sm text-zinc-500 mt-0.5">{item.location}</p>
-                      <div className="flex gap-2 mt-2">
-                        <span className="inline-flex items-center rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-800 capitalize">
-                          {item.status} • {item.property_type?.replace(/_/g, ' ')}
-                        </span>
-                        <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${
-                          item.tier === 'subscription' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-800'
-                        }`}>
-                          {item.tier === 'subscription' ? '★ Premium Marketing' : 'Free Tier'}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="text-left sm:text-right w-full sm:w-auto border-t sm:border-0 pt-3 sm:pt-0">
-                      <p className="text-xl font-bold text-emerald-600">₱{Number(item.price).toLocaleString()}</p>
-                     <span className={`px-2 py-1 rounded text-xs ${
-  item.approval_status === 'approved' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
-}`}>
-  {item.approval_status.toUpperCase()}
-</span>
-                    </div>
-                  </div>
-                ))}
+  // Link points to item.id
+  <Link 
+    key={item.id} 
+    href={`/owner/edit/${item.id}`} 
+    className="block transition-opacity hover:opacity-80"
+  >
+    {/* Corrected the reference from 'property' to 'item' */}
+    <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm">
+      <h3 className="font-bold text-zinc-900 text-lg">{item.title}</h3>
+      
+      {/* Existing card content */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mt-2">
+        <div>
+          <p className="text-sm text-zinc-500">{item.location}</p>
+          <div className="flex gap-2 mt-2">
+            <span className="inline-flex items-center rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-800 capitalize">
+              {item.status} • {item.property_type?.replace(/_/g, ' ')}
+            </span>
+          </div>
+        </div>
+        <div className="text-left sm:text-right">
+          <p className="text-xl font-bold text-emerald-600">₱{Number(item.price).toLocaleString()}</p>
+          <span className={`px-2 py-1 rounded text-xs ${
+            item.approval_status === 'approved' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+          }`}>
+            {item.approval_status.toUpperCase()}
+          </span>
+        </div>
+      </div>
+    </div>
+  </Link>
+))}
               </div>
             )}
           </div>
 
-          {/* Right Column: Add New Property Form */}
-          <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm h-fit">
-            <h2 className="text-xl font-semibold text-zinc-800 mb-4">List a New Property</h2>
-            
-         <div className="h-fit">
-  <AddListingForm />
-</div>
-          </div>
 
         </div>
       </div>
