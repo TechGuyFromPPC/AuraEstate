@@ -15,6 +15,10 @@ interface PageProps {
 async function getFilteredCatalog(filters: { type?: string; location?: string; maxPrice?: string }) {
   const supabase = await createClient()
 
+  const { data, error } = await supabase.from('listings').select('*');
+  console.log("Localhost Fetch Error:", error);
+  console.log("Localhost Fetch Data:", data);
+
   // Always enforce only displaying approved listings publicly
   let query = supabase
     .from('listings')
