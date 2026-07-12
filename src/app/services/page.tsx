@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Home, Building2, PencilRuler, Hammer, Wrench, Zap, Sofa, ClipboardCheck, Send } from 'lucide-react';
 
 export default function ServicesPage() {
   const services = [
@@ -8,6 +9,15 @@ export default function ServicesPage() {
       desc: "End-to-end building solutions from residential homes to commercial complexes.",
       img: "bg-slate-800" // You can replace this with a real image URL
     },
+
+  { 
+
+  title: "Sonrisa Gardens", 
+  slug: "sonrisa-gardens", // Add this line
+  desc: "Experience luxury living in Puerto Princesa. View units and calculate your investment.", 
+  icon: <Building2 size={24} />,
+  // You don't need the 'link' property if you use the href={`/services/${service.slug}`} pattern
+},
     { 
       title: "Renovation & Remodeling", 
       slug: "renovation",
@@ -35,13 +45,14 @@ export default function ServicesPage() {
 
       {/* Services Grid */}
       <div className="max-w-6xl mx-auto px-6 py-12">
-        <div className="grid md:grid-cols-3 gap-6">
-          {services.map((service) => (
-            <Link 
-              key={service.slug} 
-              href={`/services/${service.slug}`}
-              className="group block p-8 bg-white border border-slate-200 rounded-xl shadow-sm hover:shadow-xl hover:border-amber-500 transition-all duration-300"
-            >
+       <div className="grid md:grid-cols-3 gap-6">
+  {services.map((service, index) => (
+    <Link 
+      // Use the slug if it's unique, otherwise fallback to the index
+      key={service.slug || index} 
+      href={`/services/${service.slug}`}
+      className="group block p-8 bg-white border border-slate-200 rounded-xl shadow-sm hover:shadow-xl hover:border-amber-500 transition-all duration-300"
+    >
               <div className={`w-12 h-12 ${service.img} rounded-lg mb-6 group-hover:bg-amber-500 transition-colors`}></div>
               <h2 className="text-xl font-bold text-slate-900 mb-3">{service.title}</h2>
               <p className="text-sm text-slate-600 leading-relaxed">{service.desc}</p>
