@@ -1,24 +1,27 @@
-'use server'
+'use server';
 
-import { createClient } from '@/utils/supabase/server'
-import { revalidatePath } from 'next/cache'
+import { createClient } from '@/utils/supabase/server';
+import { revalidatePath } from 'next/cache';
 
 export async function updateListingStatus(formData: FormData) {
-  const id = formData.get('id') as string
-  const status = formData.get('status') as string
+  const supabase = await createClient();
+  
+  const id = formData.get('id') as string;
+  const status = formData.get('status') as string;
 
-  const supabase = await createClient()
+  if (!id || !status) {
+    return;
+  }
 
   const { error } = await supabase
     .from('listings')
-    .update({ approval_status: status }) // This updates to 'approved' or 'rejected'
-    .eq('id', id)
+    .update({ approval_status: status })
+    .eq('id', id);
 
   if (error) {
-    console.error("Error updating status:", error)
-    return
+    console.error('Error updating listing status:', error);
+    return;
   }
 
-  // This forces the dashboard to refresh and show the new status color
-  revalidatePath('/admin')
+  revalidatePath('/admin');
 }

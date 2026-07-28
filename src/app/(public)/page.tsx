@@ -15,11 +15,6 @@ interface PageProps {
 async function getFilteredCatalog(filters: { type?: string; location?: string; maxPrice?: string }) {
   const supabase = await createClient()
 
-  const { data, error } = await supabase.from('listings').select('*');
-  console.log("Localhost Fetch Error:", error);
-  console.log("Localhost Fetch Data:", data);
-
-  // Always enforce only displaying approved listings publicly
   let query = supabase
     .from('listings')
     .select('*')
@@ -37,12 +32,16 @@ async function getFilteredCatalog(filters: { type?: string; location?: string; m
     query = query.lte('price', Number(filters.maxPrice))
   }
 
-  // Push premium subscribed items up first, then sort by newest entries
-  query = query
-    .order('tier', { ascending: false })
-    .order('created_at', { ascending: false })
+  // Simplified sort by created_at only to avoid missing-column errors on 'tier'
+  query = query.order('created_at', { ascending: false })
 
-  const { data: listings } = await query
+  const { data: listings, error } = await query
+  
+  if (error) {
+    // Log JSON.stringify so Next.js prints the full error details instead of {}
+    console.error("Catalog Fetch Error Details:", JSON.stringify(error, null, 2));
+  }
+
   return listings || []
 }
 
@@ -119,15 +118,15 @@ export default async function PublicCatalog({ searchParams }: PageProps) {
     // 1. Try to get the image from image_url (string) OR the first item in the images array
     const imageUrl = property.image_url || (property.images && property.images[0]);
     
-    // 2. If we found a URL, display it. Otherwise, show the preview.
-    return imageUrl ? (
-      <Image 
-        src={imageUrl} 
-        alt={property.title} 
-        fill 
-        className="object-cover group-hover:scale-105 transition-transform duration-500" 
-      />
-    ) : (
+  // 2. If we found a URL, display it. Otherwise, show the preview.
+return imageUrl ? (
+  <Image 
+    src={imageUrl} 
+    alt={property.title || 'Investment property preview'} 
+    fill 
+    className="object-cover group-hover:scale-105 transition-transform duration-500" 
+  />
+) : (
       <div className="flex h-full items-center justify-center text-zinc-400 text-xs">
         📸 Gallery Preview
       </div>

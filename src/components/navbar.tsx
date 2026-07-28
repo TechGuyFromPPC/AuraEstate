@@ -13,7 +13,7 @@ export default async function Navbar() {
       <div className="mx-auto max-w-6xl h-full px-6 flex items-center justify-between">
         
         {/* Logo */}
-        <Link href="/properties" className="flex items-center gap-3">
+        <Link href="/" className="flex items-center gap-3">
           <div className="relative w-9 h-9 overflow-hidden rounded bg-white p-0.5">
             <Image src="/logo.jpg" alt="Logo" width={36} height={36} className="object-contain" priority />
           </div>
@@ -21,7 +21,7 @@ export default async function Navbar() {
         </Link>
 
 <div className="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-widest text-slate-300">
-  <Link href="/properties" className="hover:text-sky-400">Marketplace</Link>
+ <Link href="/" className="hover:text-sky-400">Marketplace</Link>
   <Link href="/about" className="hover:text-sky-400">About Us</Link>
    <Link href="/owner" className="hover:text-sky-400">My Listings</Link>
   <Link href="/agent" className="hover:text-sky-400">Agent Portal</Link>
