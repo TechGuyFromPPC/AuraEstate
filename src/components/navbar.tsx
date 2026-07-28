@@ -24,7 +24,6 @@ export default async function Navbar() {
  <Link href="/" className="hover:text-sky-400">Marketplace</Link>
   <Link href="/about" className="hover:text-sky-400">About Us</Link>
    <Link href="/owner" className="hover:text-sky-400">My Listings</Link>
-  <Link href="/agent" className="hover:text-sky-400">Agent Portal</Link>
   
 <Link 
   href="/services" 
