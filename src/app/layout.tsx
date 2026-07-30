@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Palawan Real Estate Services - Lavishnest Realty",
+  title: "Palawan Real Estate Services",
   description: "Buy, Sell, and Lease properties in Palawan",
 };
 

@@ -17,7 +17,7 @@ export default async function Navbar() {
           <div className="relative w-9 h-9 overflow-hidden rounded bg-white p-0.5">
             <Image src="/logo.jpg" alt="Logo" width={36} height={36} className="object-contain" priority />
           </div>
-          <span className="font-black text-sm uppercase tracking-widest">Lavishnest <span className="text-sky-400">Realty</span></span>
+          <span className="font-black text-sm uppercase tracking-widest"> <span className="text-sky-400">Realty</span></span>
         </Link>
 
 <div className="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-widest text-slate-300">

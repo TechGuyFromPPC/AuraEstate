@@ -54,19 +54,19 @@ export default async function PublicPropertyDetailPage({ params }: PageProps) {
           {/* Header & Financial Metrics */}
           <div className="border-b border-slate-100 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <span className="text-xs font-bold text-[#19a194] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#4f46e5] uppercase tracking-wider">
                 {listing.property_type?.replace(/_/g, ' ')}
               </span>
               <h1 className="text-2xl md:text-3xl font-black text-slate-900 mt-1">
                 {listing.title || 'Untitled Property'}
               </h1>
               <p className="text-xs text-slate-500 mt-1 flex items-center gap-1">
-                <MapPin size={13} className="text-[#19a194]" /> {listing.location || 'N/A'}
+                <MapPin size={13} className="text-[#4f46e5]" /> {listing.location || 'N/A'}
               </p>
             </div>
             <div className="text-right bg-slate-50 p-4 rounded-xl border border-slate-100">
               <p className="text-[10px] uppercase font-bold text-slate-400">Total Investment / Asking Price</p>
-              <p className="text-2xl md:text-3xl font-black text-[#19a194]">₱{priceNum.toLocaleString()}</p>
+              <p className="text-2xl md:text-3xl font-black text-[#4f46e5]">₱{priceNum.toLocaleString()}</p>
               {pricePerSqm && (
                 <p className="text-xs text-slate-500 mt-1 font-medium">
                   ₱{Math.round(pricePerSqm).toLocaleString()} / sqm
@@ -79,7 +79,7 @@ export default async function PublicPropertyDetailPage({ params }: PageProps) {
           <div className="grid md:grid-cols-2 gap-6 text-sm">
             <div className="bg-slate-50 p-5 rounded-xl border border-slate-100 space-y-3">
               <h3 className="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
-                <Building2 size={14} className="text-[#19a194]" /> Property & Spatial Metrics
+                <Building2 size={14} className="text-[#4f46e5]" /> Property & Spatial Metrics
               </h3>
               <div className="space-y-2 text-xs text-slate-600">
                 <p className="flex justify-between border-b border-slate-200/60 pb-1.5">
@@ -99,7 +99,7 @@ export default async function PublicPropertyDetailPage({ params }: PageProps) {
 
             <div className="bg-slate-50 p-5 rounded-xl border border-slate-100 space-y-3">
               <h3 className="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
-                <FileText size={14} className="text-[#19a194]" /> Administrative & Due Diligence
+                <FileText size={14} className="text-[#4f46e5]" /> Administrative & Due Diligence
               </h3>
               <div className="space-y-2 text-xs text-slate-600">
                 <p className="flex justify-between border-b border-slate-200/60 pb-1.5">
@@ -121,7 +121,7 @@ export default async function PublicPropertyDetailPage({ params }: PageProps) {
           {/* Legal Security & Document Checklist */}
           <div className="space-y-3">
             <h3 className="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
-              <ShieldCheck size={14} className="text-[#19a194]" /> Legal & Document Verification Checklist
+              <ShieldCheck size={14} className="text-[#4f46e5]" /> Legal & Document Verification Checklist
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               {[
@@ -162,14 +162,14 @@ export default async function PublicPropertyDetailPage({ params }: PageProps) {
           </div>
 
           {/* Investor Action CTA */}
-          <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#19a194]/5 p-6 rounded-2xl border border-[#19a194]/20">
+          <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#4f46e5]/5 p-6 rounded-2xl border border-[#4f46e5]/20">
             <div>
               <h4 className="font-bold text-slate-900 text-sm">Interested in this investment opportunity?</h4>
               <p className="text-xs text-slate-600 mt-0.5">Request complete due diligence documents or schedule a site inspection with the managing broker.</p>
             </div>
             <a 
               href={`mailto:CherryBalisacanRealEstate@gmail.com?subject=Inquiry regarding Property: ${listing.title || listing.id}`}
-              className="inline-flex items-center gap-2 bg-[#19a194] hover:bg-[#148378] text-white text-xs font-bold px-5 py-3 rounded-xl shadow-sm transition whitespace-nowrap"
+              className="inline-flex items-center gap-2 bg-[#4f46e5] hover:bg-[#148378] text-white text-xs font-bold px-5 py-3 rounded-xl shadow-sm transition whitespace-nowrap"
             >
               <PhoneCall size={14} /> Request Due Diligence
             </a>

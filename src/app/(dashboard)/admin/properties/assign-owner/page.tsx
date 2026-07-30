@@ -85,7 +85,7 @@ export default async function AssignOwnerPage() {
                     <tr key={property.id} className="hover:bg-slate-50/50 transition">
                       <td className="p-4 font-bold text-slate-900 max-w-xs truncate">
                         <div className="flex items-center gap-2">
-                          <Building2 size={16} className="text-[#19a194] shrink-0" />
+                          <Building2 size={16} className="text-[#4f46e5] shrink-0" />
                           <span className="truncate">{propertyDisplayName}</span>
                         </div>
                       </td>
@@ -106,7 +106,7 @@ export default async function AssignOwnerPage() {
                           <select
                             name="newOwnerId"
                             defaultValue={property.owner_id || ''}
-                            className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#19a194]/20 focus:border-[#19a194]"
+                            className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/20 focus:border-[#4f46e5]"
                           >
                             <option value="">-- Unassigned --</option>
                             {profiles?.map((profile) => (

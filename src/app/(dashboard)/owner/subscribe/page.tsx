@@ -57,7 +57,7 @@ export default function SubscriptionPage() {
 
         {/* Header Title & Subtitle */}
         <div className="text-center space-y-3 max-w-xl mx-auto">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#19a194] flex items-center justify-center gap-1.5">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#4f46e5] flex items-center justify-center gap-1.5">
             <Sparkles size={14} /> LavishNest Pro Boost
           </span>
           <h1 className="text-4xl font-black text-slate-900">Pricing Plans</h1>
@@ -74,7 +74,7 @@ export default function SubscriptionPage() {
               onClick={() => setBillingCycle('monthly')}
               className={`px-8 py-2.5 rounded-full text-xs font-bold transition-all ${
                 billingCycle === 'monthly'
-                  ? 'bg-[#19a194] text-white shadow-md'
+                  ? 'bg-[#4f46e5] text-white shadow-md'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -85,7 +85,7 @@ export default function SubscriptionPage() {
               onClick={() => setBillingCycle('annually')}
               className={`px-8 py-2.5 rounded-full text-xs font-bold transition-all ${
                 billingCycle === 'annually'
-                  ? 'bg-[#19a194] text-white shadow-md'
+                  ? 'bg-[#4f46e5] text-white shadow-md'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -104,7 +104,7 @@ export default function SubscriptionPage() {
                 key={plan.name}
                 className={`relative bg-white rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 ${
                   plan.recommended 
-                    ? 'border-2 border-[#19a194] shadow-xl md:-translate-y-2' 
+                    ? 'border-2 border-[#4f46e5] shadow-xl md:-translate-y-2' 
                     : 'border border-slate-200/80 shadow-sm hover:shadow-md'
                 }`}
               >
@@ -134,7 +134,7 @@ export default function SubscriptionPage() {
                   <div className="space-y-3.5 pt-4 border-t border-slate-100">
                     {plan.features.map((feature, idx) => (
                       <div key={idx} className="flex items-start gap-3 text-xs text-slate-600">
-                        <CheckCircle2 size={16} className="text-[#19a194] shrink-0 mt-0.5" />
+                        <CheckCircle2 size={16} className="text-[#4f46e5] shrink-0 mt-0.5" />
                         <span className="leading-tight">{feature}</span>
                       </div>
                     ))}
@@ -147,7 +147,7 @@ export default function SubscriptionPage() {
                     type="button"
                     className={`w-full py-3.5 rounded-xl text-xs font-bold tracking-wider uppercase transition shadow-sm ${
                       plan.recommended 
-                        ? 'bg-[#19a194] hover:bg-[#148378] text-white shadow-[#19a194]/20' 
+                        ? 'bg-[#4f46e5] hover:bg-[#148378] text-white shadow-[#4f46e5]/20' 
                         : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200'
                     }`}
                   >

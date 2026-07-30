@@ -33,7 +33,7 @@ export default function SonrisaGardensPage() {
         {/* Left Column: Details */}
         <div className="md:col-span-2 space-y-8">
           <div>
-            <h2 className="text-3xl font-bold text-[#19a194] mb-4 flex items-center gap-2">
+            <h2 className="text-3xl font-bold text-[#4f46e5] mb-4 flex items-center gap-2">
               <Target /> Project Overview
             </h2>
             <p className="text-slate-600 leading-relaxed text-lg">
@@ -44,7 +44,7 @@ export default function SonrisaGardensPage() {
           </div>
 
           <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
-            <h3 className="text-xl font-bold text-[#19a194] mb-6 flex items-center gap-2">
+            <h3 className="text-xl font-bold text-[#4f46e5] mb-6 flex items-center gap-2">
               <MapPin /> Location Advantages
             </h3>
             <ul className="grid md:grid-cols-2 gap-4">
@@ -64,7 +64,7 @@ export default function SonrisaGardensPage() {
         </div>
 
         {/* Right Column: CTA */}
-        <div className="bg-[#19a194] text-white p-8 rounded-2xl shadow-xl h-fit">
+        <div className="bg-[#4f46e5] text-white p-8 rounded-2xl shadow-xl h-fit">
           <Building2 size={48} className="text-[#ffcc33] mb-6" />
           <h3 className="text-2xl font-bold mb-4">Invest in Your Future</h3>
           <p className="text-white/80 mb-8">
@@ -72,7 +72,7 @@ export default function SonrisaGardensPage() {
           </p>
           <Link 
             href="/services/sonrisa-gardens/calculator"
-            className="w-full flex items-center justify-center gap-2 bg-[#ffcc33] text-[#19a194] font-bold py-4 rounded-xl hover:bg-white transition-all"
+            className="w-full flex items-center justify-center gap-2 bg-[#ffcc33] text-[#4f46e5] font-bold py-4 rounded-xl hover:bg-white transition-all"
           >
             Go to Calculator <ChevronRight size={20} />
           </Link>

@@ -25,7 +25,7 @@ export default async function AdminDashboard() {
   return (
     <div className="p-6 md:p-10 max-w-6xl mx-auto min-h-screen bg-slate-50">
       <div className="mb-8">
-        <span className="text-xs font-bold text-[#19a194] uppercase tracking-wider">Admin Control Panel</span>
+        <span className="text-xs font-bold text-[#4f46e5] uppercase tracking-wider">Admin Control Panel</span>
         <h1 className="text-2xl md:text-3xl font-black text-slate-900 mt-1">Property Review & Approvals</h1>
         <p className="text-xs text-slate-500 mt-1">Review submitted property specifications, documentation checklists, and approve listings for public investor viewing.</p>
       </div>
@@ -39,7 +39,7 @@ export default async function AdminDashboard() {
           listings.map((item) => (
             <div 
               key={item.id} 
-              className="bg-white border border-slate-200 p-5 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-sm hover:border-[#19a194]/60 transition"
+              className="bg-white border border-slate-200 p-5 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-sm hover:border-[#4f46e5]/60 transition"
             >
               {/* Clickable Area linking to detailed view */}
               <div className="space-y-2 flex-1">
@@ -67,13 +67,13 @@ export default async function AdminDashboard() {
                 </div>
 
                 <div className="flex items-center gap-4 text-xs font-semibold pt-1">
-                  <span className="text-[#19a194]">₱{Number(item.price || 0).toLocaleString()}</span>
+                  <span className="text-[#4f46e5]">₱{Number(item.price || 0).toLocaleString()}</span>
                   <span className="text-slate-300">•</span>
                   <span className="text-slate-600">{item.lot_area ? `${item.lot_area} sqm` : 'Area N/A'}</span>
                   <span className="text-slate-300">•</span>
                   <Link 
                     href={`/property/${item.id}`} 
-                    className="text-slate-900 hover:text-[#19a194] inline-flex items-center gap-1 transition underline decoration-slate-300 underline-offset-4"
+                    className="text-slate-900 hover:text-[#4f46e5] inline-flex items-center gap-1 transition underline decoration-slate-300 underline-offset-4"
                   >
                     View Full Details <ArrowRight size={12} />
                   </Link>

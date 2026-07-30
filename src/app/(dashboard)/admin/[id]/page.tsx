@@ -46,7 +46,7 @@ export default async function AdminListingDetailPage({ params }: PageProps) {
           {/* Header Info */}
           <div className="border-b border-slate-100 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <span className="text-xs font-bold text-[#19a194] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#4f46e5] uppercase tracking-wider">
                 {listing.property_type?.replace(/_/g, ' ')}
               </span>
               <h1 className="text-2xl font-black text-slate-900 mt-1">{listing.title || 'Untitled Property Submission'}</h1>
@@ -54,7 +54,7 @@ export default async function AdminListingDetailPage({ params }: PageProps) {
             </div>
             <div className="text-right">
               <p className="text-[10px] uppercase font-bold text-slate-400">Asking Price</p>
-              <p className="text-2xl font-black text-[#19a194]">₱{Number(listing.price).toLocaleString()}</p>
+              <p className="text-2xl font-black text-[#4f46e5]">₱{Number(listing.price).toLocaleString()}</p>
             </div>
           </div>
 
@@ -62,7 +62,7 @@ export default async function AdminListingDetailPage({ params }: PageProps) {
           <div className="grid md:grid-cols-2 gap-6 text-sm">
             <div className="bg-slate-50 p-5 rounded-xl border border-slate-100 space-y-3">
               <h3 className="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
-                <Building2 size={14} className="text-[#19a194]" /> Owner / Submitter Details
+                <Building2 size={14} className="text-[#4f46e5]" /> Owner / Submitter Details
               </h3>
               <div className="space-y-1.5 text-xs text-slate-600">
                 <p><strong className="text-slate-700">Owner Name:</strong> {listing.owner_name || 'N/A'}</p>
@@ -75,7 +75,7 @@ export default async function AdminListingDetailPage({ params }: PageProps) {
 
             <div className="bg-slate-50 p-5 rounded-xl border border-slate-100 space-y-3">
               <h3 className="font-bold text-slate-800 text-xs uppercase tracking-wider flex items-center gap-1.5">
-                <FileText size={14} className="text-[#19a194]" /> Property Specifics
+                <FileText size={14} className="text-[#4f46e5]" /> Property Specifics
               </h3>
               <div className="space-y-1.5 text-xs text-slate-600">
                 <p><strong className="text-slate-700">Location:</strong> {listing.location}</p>

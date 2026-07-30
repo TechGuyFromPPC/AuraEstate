@@ -33,10 +33,10 @@ export default function AboutPage() {
           <div className="space-y-6">
             <div className="space-y-2">
               <span className="text-xs font-bold uppercase tracking-wider text-sky-500">Our Identity</span>
-              <h2 className="text-3xl font-black text-zinc-900 tracking-tight uppercase">About Lavishnest Realty</h2>
+              <h2 className="text-3xl font-black text-zinc-900 tracking-tight uppercase">About Aura Estate</h2>
             </div>
             <p className="text-zinc-600 text-sm leading-relaxed">
-              At Lavishnest Realty, we believe that finding a property isn't just a transaction—it's a massive milestone toward building your future legacy. We specialize in curating high-quality real estate portfolios, premium land opportunities, and luxury residential listings.
+              At Aura Estate, we believe that finding a property isn't just a transaction—it's a massive milestone toward building your future legacy. We specialize in curating high-quality real estate portfolios, premium land opportunities, and luxury residential listings.
             </p>
             <p className="text-zinc-600 text-sm leading-relaxed">
               Whether you are looking for an idyllic paradise retreat, a strategic commercial asset, or looking to maximize the value of your existing investments, our team acts as your dedicated guide from discovery to close.

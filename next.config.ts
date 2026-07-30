@@ -9,10 +9,11 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'rytjtsyfehwyplognuox.supabase.co', // Add your Supabase hostname here
+        hostname: 'wfhbleoepdvtekyleett.supabase.co',
+        pathname: '/storage/v1/object/public/**',
       },
       {
-       protocol: 'https',
+        protocol: 'https',
         hostname: 'rytjtsyfehwyplognuox.supabase.co',
         pathname: '/storage/v1/object/public/**',
       },

@@ -38,13 +38,13 @@ export default function CalculatorPage() {
   return (
     <main className="min-h-screen bg-slate-50 p-6 md:p-12">
       <div className="max-w-6xl mx-auto space-y-8">
-        <Link href="/services/sonrisa-gardens" className="text-[#19a194] flex items-center font-bold hover:underline">
+        <Link href="/services/sonrisa-gardens" className="text-[#4f46e5] flex items-center font-bold hover:underline">
           <ChevronLeft size={20} /> Back to Project
         </Link>
 
         {/* --- HEADER --- */}
         <div className="bg-white p-8 rounded-2xl border shadow-sm">
-          <h1 className="text-2xl font-black text-[#19a194]">Payment Options Explained</h1>
+          <h1 className="text-2xl font-black text-[#4f46e5]">Payment Options Explained</h1>
           <p className="text-slate-600 mt-2">Choose the scheme that best fits your current budget and long-term financial goals.</p>
         </div>
 
@@ -53,17 +53,17 @@ export default function CalculatorPage() {
           <div className="bg-white p-6 rounded-xl border shadow-sm">
             <h3 className="font-bold mb-2">Straight Monthly</h3>
             <p className="text-xs text-slate-500 mb-4">A fixed, predictable monthly payment for the entire 60-month term. Best for those who want consistent budgeting.</p>
-            <p className="text-xl font-black text-[#19a194]">₱{unit.straightDP.toLocaleString()}/mo</p>
+            <p className="text-xl font-black text-[#4f46e5]">₱{unit.straightDP.toLocaleString()}/mo</p>
           </div>
           <div className="bg-white p-6 rounded-xl border shadow-sm">
             <h3 className="font-bold mb-2">Step-Up Plan</h3>
             <p className="text-xs text-slate-500 mb-4">Payments start lower and increase gradually. Ideal if you expect your income to grow over time.</p>
-            <p className="text-xl font-black text-[#19a194]">Starts at ₱{unit.stepUp[0].toLocaleString()}</p>
+            <p className="text-xl font-black text-[#4f46e5]">Starts at ₱{unit.stepUp[0].toLocaleString()}</p>
           </div>
           <div className="bg-white p-6 rounded-xl border shadow-sm">
             <h3 className="font-bold mb-2">Balloon Scheme</h3>
             <p className="text-xs text-slate-500 mb-4">Lowest monthly commitment with small "balloon" payments every 12 months. Best for maximizing monthly cash flow.</p>
-            <p className="text-xl font-black text-[#19a194]">Starts at ₱{unit.balloon[0].toLocaleString()}</p>
+            <p className="text-xl font-black text-[#4f46e5]">Starts at ₱{unit.balloon[0].toLocaleString()}</p>
           </div>
         </div>
 
@@ -75,7 +75,7 @@ export default function CalculatorPage() {
             {[10, 15, 20].map((y) => (
               <div key={y} className="p-4 border rounded-xl">
                 <p className="font-bold">{y} Years</p>
-                <p className="text-2xl font-black text-[#19a194]">
+                <p className="text-2xl font-black text-[#4f46e5]">
                   ₱{(unit.loanable * (y === 10 ? 0.01213 : y === 15 ? 0.00955 : 0.00836)).toLocaleString(undefined, {maximumFractionDigits: 0})}
                 </p>
               </div>

@@ -35,14 +35,14 @@ export default async function OwnerDashboard() {
         {/* --- Header Section --- */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between border-b border-slate-200/80 pb-6 gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#19a194]">Partner Portal</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#4f46e5]">Partner Portal</span>
             <h1 className="text-3xl font-black tracking-tight text-slate-900 mt-1">Owner Dashboard</h1>
             <p className="text-slate-500 text-sm mt-0.5">Manage your real estate portfolio, track approval statuses, and boost visibility.</p>
           </div>
           
          <Link 
   href="/owner/new" 
-  className="inline-flex items-center justify-center gap-2 bg-[#19a194] hover:bg-[#148378] text-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-xl transition shadow-sm"
+  className="inline-flex items-center justify-center gap-2 bg-[#4f46e5] hover:bg-[#148378] text-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-xl transition shadow-sm"
 >
   <Plus size={16} /> Add New Listing
 </Link>
@@ -51,7 +51,7 @@ export default async function OwnerDashboard() {
         {/* --- Metric Summary Cards --- */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
-            <div className="p-3 bg-[#19a194]/10 text-[#19a194] rounded-xl">
+            <div className="p-3 bg-[#4f46e5]/10 text-[#4f46e5] rounded-xl">
               <Building2 size={20} />
             </div>
             <div>
@@ -105,14 +105,14 @@ export default async function OwnerDashboard() {
                   <Link 
                     key={item.id} 
                     href={`/owner/edit/${item.id}`} 
-                    className="block bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-[#19a194] hover:shadow-md transition group"
+                    className="block bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-[#4f46e5] hover:shadow-md transition group"
                   >
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                       <div className="space-y-1">
-                        <span className="text-[10px] font-bold text-[#19a194] uppercase tracking-wider">
+                        <span className="text-[10px] font-bold text-[#4f46e5] uppercase tracking-wider">
                           {item.property_type?.replace(/_/g, ' ')}
                         </span>
-                        <h3 className="font-bold text-slate-900 text-base group-hover:text-[#19a194] transition">{item.title}</h3>
+                        <h3 className="font-bold text-slate-900 text-base group-hover:text-[#4f46e5] transition">{item.title}</h3>
                         <p className="text-xs text-slate-500">{item.location}</p>
                       </div>
                       
@@ -135,13 +135,13 @@ export default async function OwnerDashboard() {
 
           {/* Right Column: Promotional Subscription Panel */}
           <div className="space-y-6">
-            <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-[#19a194]/25 p-6 rounded-2xl border border-slate-700/80 shadow-xl text-white space-y-5 sticky top-6 overflow-hidden">
+            <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-[#4f46e5]/25 p-6 rounded-2xl border border-slate-700/80 shadow-xl text-white space-y-5 sticky top-6 overflow-hidden">
               
               {/* Decorative Background Blur */}
-              <div className="absolute -right-8 -bottom-8 w-36 h-36 bg-[#19a194]/20 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -right-8 -bottom-8 w-36 h-36 bg-[#4f46e5]/20 rounded-full blur-3xl pointer-events-none" />
 
               <div className="flex items-center gap-2">
-                <span className="bg-[#19a194]/20 text-[#19a194] border border-[#19a194]/30 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest flex items-center gap-1.5">
+                <span className="bg-[#4f46e5]/20 text-[#4f46e5] border border-[#4f46e5]/30 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest flex items-center gap-1.5">
                   <Sparkles size={12} /> LavishNest Pro Boost
                 </span>
               </div>
@@ -157,20 +157,20 @@ export default async function OwnerDashboard() {
 
               <div className="space-y-2.5 pt-1 border-t border-slate-700/60">
                 <div className="flex items-center gap-2 text-xs text-slate-200">
-                  <ShieldCheck size={15} className="text-[#19a194] shrink-0" /> Featured Marketplace Spotlight
+                  <ShieldCheck size={15} className="text-[#4f46e5] shrink-0" /> Featured Marketplace Spotlight
                 </div>
                 <div className="flex items-center gap-2 text-xs text-slate-200">
-                  <ShieldCheck size={15} className="text-[#19a194] shrink-0" /> Targeted Social Media Ad Blast
+                  <ShieldCheck size={15} className="text-[#4f46e5] shrink-0" /> Targeted Social Media Ad Blast
                 </div>
                 <div className="flex items-center gap-2 text-xs text-slate-200">
-                  <ShieldCheck size={15} className="text-[#19a194] shrink-0" /> Dedicated Real Estate Agent Support
+                  <ShieldCheck size={15} className="text-[#4f46e5] shrink-0" /> Dedicated Real Estate Agent Support
                 </div>
               </div>
 
               <div className="pt-2">
                <Link 
   href="/owner/subscribe"
-  className="w-full bg-[#19a194] hover:bg-[#148378] text-white font-bold text-xs uppercase tracking-wider py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2"
+  className="w-full bg-[#4f46e5] hover:bg-[#148378] text-white font-bold text-xs uppercase tracking-wider py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2"
 >
   Upgrade Marketing Plan <ArrowRight size={14} />
 </Link>

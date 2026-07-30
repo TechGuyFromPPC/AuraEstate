@@ -83,14 +83,14 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
 
             {/* Title & Location Section */}
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-              <span className="text-xs font-bold text-[#19a194] uppercase tracking-wider block">
+              <span className="text-xs font-bold text-[#4f46e5] uppercase tracking-wider block">
                 {property.property_type?.replace(/_/g, ' ') || 'Real Estate Asset'}
               </span>
               <h1 className="text-2xl md:text-3xl font-black text-slate-900 leading-tight">
                 {propertyDisplayName}
               </h1>
               <p className="text-sm text-slate-500 flex items-center gap-1.5 font-medium">
-                <MapPin size={16} className="text-[#19a194]" /> {property.location || 'Location specified upon inquiry'}
+                <MapPin size={16} className="text-[#4f46e5]" /> {property.location || 'Location specified upon inquiry'}
               </p>
             </div>
 
@@ -127,12 +127,12 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
 <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
   <div className="flex items-center justify-between">
     <h2 className="font-bold text-slate-900 text-base flex items-center gap-2">
-      <User size={18} className="text-[#19a194]" /> Property Owner & Representative
+      <User size={18} className="text-[#4f46e5]" /> Property Owner & Representative
     </h2>
 {ownerId && (
   <Link 
     href={`/owner/${ownerId}`}
-    className="text-xs font-bold text-[#19a194] hover:underline"
+    className="text-xs font-bold text-[#4f46e5] hover:underline"
   >
     View Profile
   </Link>
@@ -140,7 +140,7 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
   </div>
 
               <div className="flex items-center gap-4 pt-2">
-                <div className="w-12 h-12 rounded-full bg-[#19a194]/10 text-[#19a194] border border-[#19a194]/20 flex items-center justify-center font-black text-lg">
+                <div className="w-12 h-12 rounded-full bg-[#4f46e5]/10 text-[#4f46e5] border border-[#4f46e5]/20 flex items-center justify-center font-black text-lg">
                   {ownerName.charAt(0).toUpperCase()}
                 </div>
                 <div className="space-y-0.5">
@@ -167,7 +167,7 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6 sticky top-6">
               <div>
                 <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Listed Investment Price</p>
-                <p className="text-3xl font-black text-[#19a194] mt-1">
+                <p className="text-3xl font-black text-[#4f46e5] mt-1">
                   ₱{Number(property.price || 0).toLocaleString()}
                 </p>
               </div>
@@ -182,21 +182,21 @@ export default async function PropertyDetailsPage({ params }: PageProps) {
                     <input 
                       type="text" 
                       placeholder="Full Name" 
-                      className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#19a194]/20 focus:border-[#19a194]"
+                      className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/20 focus:border-[#4f46e5]"
                     />
                   </div>
                   <div>
                     <input 
                       type="email" 
                       placeholder="Your Email" 
-                      className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#19a194]/20 focus:border-[#19a194]"
+                      className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/20 focus:border-[#4f46e5]"
                     />
                   </div>
                   <div>
                     <textarea 
                       rows={3}
                       placeholder="I am interested in this property..." 
-                      className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#19a194]/20 focus:border-[#19a194]"
+                      className="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#4f46e5]/20 focus:border-[#4f46e5]"
                     />
                   </div>
                   <button 

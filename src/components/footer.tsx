@@ -122,7 +122,7 @@ export default function Footer() {
 
       {/* 3. Copyright bar */}
       <div className="bg-zinc-950 border-t border-zinc-900/60 py-6 text-center text-[10px] text-zinc-600 font-medium">
-        Copyright © 2026 Lavishnest Realty Group. All rights reserved.
+        Copyright © 2026 Aura Estate Group. All rights reserved.
       </div>
 
     </footer>
