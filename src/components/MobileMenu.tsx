@@ -37,13 +37,7 @@ export default function MobileMenu({ user }: { user: any }) {
             <Link href="/about" onClick={() => setIsOpen(false)} className="hover:text-white">About Us</Link>
           <Link href="/agent" onClick={() => setIsOpen(false)} className="hover:text-white">Agent Portal</Link>
           
-   <Link 
-  href="/services" 
-  onClick={() => setIsOpen(false)} 
-  className="text-amber-500 hover:text-amber-600"
->
-  Other Services
-</Link>
+
         
           <div className="border-t border-slate-800 pt-6">
             <Link href={user ? "/profile" : "/login"} className="text-sky-400" onClick={() => setIsOpen(false)}>
