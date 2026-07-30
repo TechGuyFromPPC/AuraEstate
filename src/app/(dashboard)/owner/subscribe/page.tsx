@@ -58,7 +58,7 @@ export default function SubscriptionPage() {
         {/* Header Title & Subtitle */}
         <div className="text-center space-y-3 max-w-xl mx-auto">
           <span className="text-xs font-bold uppercase tracking-widest text-[#4f46e5] flex items-center justify-center gap-1.5">
-            <Sparkles size={14} /> LavishNest Pro Boost
+            <Sparkles size={14} /> AuraRealty Pro Boost
           </span>
           <h1 className="text-4xl font-black text-slate-900">Pricing Plans</h1>
           <p className="text-sm text-slate-500 leading-relaxed">

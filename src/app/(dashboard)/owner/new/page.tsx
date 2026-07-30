@@ -6,7 +6,7 @@ export default function NewPropertyPage() {
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-zinc-900">List a New Property</h1>
         <p className="text-zinc-500 mt-2">
-          Fill in the details below to add your property to the LavishNest catalog. 
+          Fill in the details below to add your property to the AuraRealty catalog. 
           Please ensure all documents from the requirements checklist are prepared.
         </p>
       </div>

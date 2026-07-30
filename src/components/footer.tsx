@@ -11,7 +11,7 @@ export default function Footer() {
       {/* 1. Lead Capture Form Section (Inspired by image_82efa2.png) */}
       <div className="mx-auto max-w-4xl px-6 pt-16 pb-12 text-center border-b border-zinc-900">
         <h3 className="text-sm font-black uppercase tracking-widest text-sky-400">Speak to a Property Expert</h3>
-        <p className="text-zinc-400 text-xs mt-1 mb-8">Connect with Lavishnest advisors for personalized real estate advice</p>
+        <p className="text-zinc-400 text-xs mt-1 mb-8">Connect with Aura Estate advisors for personalized real estate advice</p>
         
         <form className="max-w-2xl mx-auto space-y-4 text-left" onSubmit={(e) => e.preventDefault()}>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -110,7 +110,7 @@ export default function Footer() {
           <h4 className="text-[11px] font-black uppercase tracking-widest text-zinc-400">Get In Touch</h4>
           <ul className="space-y-2 text-xs text-zinc-500 font-medium">
             <li className="flex items-center gap-2">
-              <span>✉️</span> info@lavishnestrealty.com
+              <span>✉️</span> info@auraestate realty.com
             </li>
             <li className="flex items-center gap-2">
               <span>📞</span> +63 917 111 5788

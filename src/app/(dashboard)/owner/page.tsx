@@ -142,7 +142,7 @@ export default async function OwnerDashboard() {
 
               <div className="flex items-center gap-2">
                 <span className="bg-[#4f46e5]/20 text-[#4f46e5] border border-[#4f46e5]/30 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest flex items-center gap-1.5">
-                  <Sparkles size={12} /> LavishNest Pro Boost
+                  <Sparkles size={12} /> AuraRealty Pro Boost
                 </span>
               </div>
 
