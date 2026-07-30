@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Palawan Real Estate Services",
-  description: "Buy, Sell, and Lease properties in Palawan",
+  title: "Philippines Real Estate Services",
+  description: "Buy, Sell, and Lease properties in Philippines",
 };
 
 export default function RootLayout({

@@ -24,7 +24,7 @@ export default function Footer() {
             <input 
               type="text" 
               placeholder="Last Name*" 
-              suppressHydrationWarning={true} // Add this line
+              suppressHydrationWarning={true} // Add this linegi
               className="w-full bg-zinc-900 border border-zinc-800 rounded px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-sky-500 transition-colors" 
               required 
             />
@@ -90,7 +90,7 @@ export default function Footer() {
           <ul className="space-y-2 text-xs text-zinc-500 font-medium">
             <li><span className="text-zinc-500 cursor-default">Puerto Princesa</span></li>
             <li><span className="text-zinc-500 cursor-default">Swaying Palms Resort</span></li>
-            <li><span className="text-zinc-500 cursor-default">Palawan Core</span></li>
+            <li><span className="text-zinc-500 cursor-default">Philippines Core</span></li>
           </ul>
         </div>
 

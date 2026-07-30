@@ -50,7 +50,7 @@ export default function SonrisaGardensPage() {
             <ul className="grid md:grid-cols-2 gap-4">
               {[
                 "Proximity to Puerto Princesa International Airport",
-                "Minutes from Robinsons Place Palawan",
+                "Minutes from Robinsons Place Philippines",
                 "Accessible to major regional hospitals",
                 "Situated in a prime residential hub"
               ].map((item, i) => (
